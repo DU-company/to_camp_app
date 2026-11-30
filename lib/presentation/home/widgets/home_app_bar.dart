@@ -8,7 +8,7 @@ class HomeAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
-      expandedHeight: context.layout(160, tablet: 200, desktop: 240),
+      expandedHeight: context.layout(350, tablet: 400, desktop: 500),
       flexibleSpace: FlexibleSpaceBar(
         background: Image.asset(
           CAMPING_BANNER,

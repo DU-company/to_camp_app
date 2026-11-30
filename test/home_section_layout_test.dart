@@ -9,9 +9,9 @@ import 'package:to_camp/presentation/home/widgets/mini_card/mini_card_list_view.
 
 void main() {
   for (final (width, bannerHeight) in [
-    (320.0, 160.0),
-    (600.0, 200.0),
-    (1000.0, 240.0),
+    (320.0, 350.0),
+    (600.0, 400.0),
+    (1000.0, 500.0),
   ]) {
     testWidgets('홈 배너와 더 보기 터치 영역 · 폭 ${width.toInt()}', (
       tester,
