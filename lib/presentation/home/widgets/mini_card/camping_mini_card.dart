@@ -14,32 +14,53 @@ class CampingMiniCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ref.watch(themeServiceProvider);
+    return MiniCardLayout(
+      image: ImageBox(
+        aspectRatio: MiniCardLayout.photoAspectRatio,
+        radius: MiniCardLayout.photoRadius,
+        thumbUrl: campingModel.thumbUrl,
+        likeButton: LikeButton(campingModel: campingModel, size: 24),
+      ),
+      name: NameBox(
+        name: campingModel.name,
+        theme: ref.watch(themeServiceProvider),
+      ),
+      address: AddressBox(
+        doNm: campingModel.doNm,
+        sigunguNm: campingModel.sigunguNm,
+        address: campingModel.address,
+        isDetail: false,
+      ),
+    );
+  }
+}
+
+class MiniCardLayout extends StatelessWidget {
+  static const photoAspectRatio = 1.3;
+  static const photoRadius = 8.0;
+
+  final Widget image;
+  final Widget name;
+  final Widget address;
+  const MiniCardLayout({
+    super.key,
+    required this.image,
+    required this.name,
+    required this.address,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 12.0),
+      padding: const EdgeInsets.only(left: 12),
       child: SizedBox(
         width: 250,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ImageBox(
-              thumbUrl: campingModel.thumbUrl,
-              likeButton: LikeButton(
-                campingModel: campingModel,
-                size: 24,
-              ),
-            ),
-
-            NameBox(name: campingModel.name, theme: theme),
-
-            Expanded(
-              child: AddressBox(
-                doNm: campingModel.doNm,
-                sigunguNm: campingModel.sigunguNm,
-                address: campingModel.address,
-                isDetail: false,
-              ),
-            ),
+            image,
+            name,
+            Expanded(child: address),
           ],
         ),
       ),

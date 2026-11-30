@@ -29,7 +29,7 @@ class SharedCampingDetailScreen extends ConsumerWidget {
 
   Widget body(PaginationState state, WidgetRef ref) {
     if (state is PaginationLoading) {
-      return CampingDetailLoadingView();
+      return CampingDetailLoadingView(id: id);
     }
 
     if (state is PaginationError) {

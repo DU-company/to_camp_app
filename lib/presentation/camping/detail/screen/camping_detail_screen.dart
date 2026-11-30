@@ -21,7 +21,7 @@ class CampingDetailScreen extends ConsumerWidget {
 
   Widget body(WidgetRef ref, CampingDetailState detail) {
     if (detail is CampingDetailLoading) {
-      return CampingDetailLoadingView();
+      return CampingDetailLoadingView(id: id);
     }
     if (detail is CampingDetailError) {
       return ErrorMessageWidget(

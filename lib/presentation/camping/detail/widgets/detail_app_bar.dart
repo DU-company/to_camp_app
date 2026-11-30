@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:to_camp/core/const/data.dart';
 import 'package:to_camp/data/models/camping_detail_model.dart';
 import 'package:to_camp/presentation/common/widgets/custom_icon_button.dart';
@@ -20,6 +19,9 @@ class DetailAppBar extends ConsumerWidget {
   final CampingDetailModel detailModel;
   const DetailAppBar({super.key, required this.detailModel});
 
+  static double expandedHeight(BuildContext context) =>
+      context.layout(300, tablet: 450, desktop: 350);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SliverAppBar(
@@ -27,7 +29,7 @@ class DetailAppBar extends ConsumerWidget {
       titleSpacing: 8,
       toolbarHeight: 42,
       title: _Buttons(detailModel: detailModel),
-      expandedHeight: context.layout(300, tablet: 450, desktop: 350),
+      expandedHeight: expandedHeight(context),
       flexibleSpace: _ImagePageView(detailModel: detailModel),
     );
   }
