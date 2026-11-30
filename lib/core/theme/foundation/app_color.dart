@@ -15,6 +15,7 @@ class AppColor {
 
   /// Hint
   final Color hint;
+  final Color searchHint;
   final Color hintContainer;
   final Color onHintContainer;
 
@@ -25,6 +26,7 @@ class AppColor {
 
   /// Accent
   final Color primary;
+  final Color primaryText;
   final Color onPrimary;
   final Color secondary;
   final Color onSecondary;
@@ -39,12 +41,14 @@ class AppColor {
     required this.toastContainer,
     required this.onToastContainer,
     required this.hint,
+    required this.searchHint,
     required this.hintContainer,
     required this.onHintContainer,
     required this.inactive,
     required this.inactiveContainer,
     required this.onInactiveContainer,
     required this.primary,
+    required this.primaryText,
     required this.onPrimary,
     required this.secondary,
     required this.onSecondary,

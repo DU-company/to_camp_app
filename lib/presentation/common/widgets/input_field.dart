@@ -6,6 +6,7 @@ import 'package:to_camp/core/theme/service/theme_service.dart';
 
 class InputField extends ConsumerWidget {
   final String hint;
+  final Color? hintColor;
   final TextEditingController? controller;
   final void Function(String text)? onChanged;
   final void Function(String text)? onSubmitted;
@@ -19,6 +20,7 @@ class InputField extends ConsumerWidget {
   const InputField({
     super.key,
     required this.hint,
+    this.hintColor,
     // this.labelText,
     this.controller,
     this.onChanged,
@@ -71,7 +73,7 @@ class InputField extends ConsumerWidget {
         /// 힌트 스타일
         hintStyle: theme.typo.subtitle1.copyWith(
           fontWeight: theme.typo.light,
-          color: theme.color.onHintContainer,
+          color: hintColor ?? theme.color.onHintContainer,
         ),
 
         /// padding

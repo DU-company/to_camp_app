@@ -117,7 +117,9 @@ class _BottomNaviItem extends ConsumerWidget {
                   child: Text(
                     label,
                     style: theme.typo.body3.copyWith(
-                      color: color,
+                      color: isSelected
+                          ? theme.color.primaryText
+                          : color,
                       fontWeight: isSelected
                           ? theme.typo.semiBold
                           : null,
