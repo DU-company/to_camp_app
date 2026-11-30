@@ -28,7 +28,7 @@ class _LocationCardCarouselState
     extends ConsumerState<LocationCardCarousel> {
   late final _pages = PageController(
     initialPage: widget.selectedIndex,
-    viewportFraction: 0.88,
+    viewportFraction: 0.94,
     keepPage: false,
   );
 

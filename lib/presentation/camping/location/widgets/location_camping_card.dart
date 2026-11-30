@@ -138,9 +138,9 @@ class LocationCampingCard extends ConsumerWidget {
                         : _photoRatio,
                     likeButton: LikeButton(
                       campingModel: model,
-                      position: -3,
-                      size: 18,
-                      compact: true,
+                      position: mobile ? 0 : -3,
+                      size: mobile ? 24 : 18,
+                      compact: !mobile,
                     ),
                   ),
                 ),

@@ -18,7 +18,7 @@ import 'package:to_camp/presentation/camping/location/widgets/location_card_caro
 import 'package:to_camp/presentation/camping/location/widgets/location_detail_panel.dart';
 import 'package:to_camp/presentation/camping/location/widgets/location_list_panel.dart';
 import 'package:to_camp/presentation/camping/location/widgets/location_map_panel.dart';
-import 'package:to_camp/presentation/camping/location/widgets/my_location_button.dart';
+import 'package:to_camp/presentation/camping/location/widgets/map_icon_button.dart';
 import 'package:to_camp/presentation/camping/location/widgets/refresh_button.dart';
 import 'package:to_camp/presentation/camping/location/widgets/show_card_button.dart';
 import 'package:to_camp/presentation/camping/recent/recent_camping_view_model.dart';
@@ -150,7 +150,9 @@ class _LocationCampingScreenState
               Positioned(
                 right: 12 + safe.right,
                 bottom: bottom + 8,
-                child: MyLocationButton(onPressed: _myLocation),
+                child: MapIconButton.myLocation(
+                  onPressed: _myLocation,
+                ),
               )
             else
               _mobileControls(models, selected, bottom),
@@ -281,35 +283,69 @@ class _LocationCampingScreenState
     CampingModel selected,
     double bottom,
   ) {
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 220);
     return Align(
       alignment: Alignment.bottomCenter,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          /// Show Card / List Button
-          ShowCardButton(
-            showCard: showCard,
-            // 카드가 열려 있으면 전체 목록으로 이동하고, 접혀 있으면 선택한 카드를 펼친다.
-            onTapShowCard: () =>
-                showCard ? _openList(models) : _select(selected),
-            onTapMyLocation: _myLocation,
-          ),
-          const SizedBox(height: 4),
+      child: AnimatedPadding(
+        duration: duration,
+        curve: Curves.easeOutCubic,
+        // 접힌 상태에서는 카드 간격 4dp와 버튼의 투명 터치 여백 4dp를 보정한다.
+        padding: EdgeInsets.only(
+          bottom: showCard ? bottom : bottom - 8,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            /// Show Card / List Button
+            ShowCardButton(
+              showCard: showCard,
+              // 목록은 카드의 접힘 상태와 관계없이 같은 화면을 연다.
+              onToggle: () => setState(() {
+                interactionRevision++;
+                showCard = !showCard;
+              }),
+              onOpenList: () => _openList(models),
+              onTapMyLocation: _myLocation,
+            ),
+            const SizedBox(height: 4),
 
-          /// CampingCard
-          if (showCard)
+            /// CampingCard
             Flexible(
-              child: Padding(
-                padding: EdgeInsets.only(bottom: bottom),
-                child: LocationCardCarousel(
-                  models: models,
-                  selectedIndex: models.indexOf(selected),
-                  onSelect: _select,
-                  onOpen: _openDetail,
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: showCard ? 1.0 : 0.0),
+                duration: duration,
+                curve: Curves.easeOutCubic,
+                builder: (context, fraction, child) {
+                  if (fraction == 0) return const SizedBox.shrink();
+                  return ClipRect(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      heightFactor: fraction,
+                      child: child,
+                    ),
+                  );
+                },
+                child: IgnorePointer(
+                  ignoring: !showCard,
+                  child: ExcludeFocus(
+                    excluding: !showCard,
+                    child: ExcludeSemantics(
+                      excluding: !showCard,
+                      child: LocationCardCarousel(
+                        models: models,
+                        selectedIndex: models.indexOf(selected),
+                        onSelect: _select,
+                        onOpen: _openDetail,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }

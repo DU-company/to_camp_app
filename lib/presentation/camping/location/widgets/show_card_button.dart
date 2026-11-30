@@ -1,47 +1,54 @@
+import 'package:to_camp/presentation/camping/location/widgets/map_action_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:to_camp/presentation/camping/location/widgets/my_location_button.dart';
-import 'package:to_camp/presentation/common/widgets/primary_button.dart';
-import 'package:to_camp/core/theme/service/theme_service.dart';
+import 'package:to_camp/presentation/camping/location/widgets/map_icon_button.dart';
 
-class ShowCardButton extends ConsumerWidget {
+/// 모바일 지도에서 카드 접기·펼치기, 목록 열기, 내 위치 이동을 제공한다.
+class ShowCardButton extends StatelessWidget {
   final bool showCard;
-  final VoidCallback onTapShowCard;
+  final VoidCallback onToggle;
+  final VoidCallback onOpenList;
   final VoidCallback onTapMyLocation;
   const ShowCardButton({
     super.key,
     required this.showCard,
-    required this.onTapShowCard,
+    required this.onToggle,
+    required this.onOpenList,
     required this.onTapMyLocation,
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ref.watch(themeServiceProvider);
-    final safeAreaBottom = MediaQuery.of(context).padding.bottom;
+  Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(
-        bottom: showCard ? 0 : safeAreaBottom + 80,
-        right: 12,
-        left: 12,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const SizedBox(width: 48),
-          PrimaryButton(
-            padding: 8,
-            radius: 12,
-            text: showCard ? '목록' : null,
-            icon: showCard
-                ? PhosphorIcons.list()
-                : PhosphorIconsBold.caretDoubleUp,
-            onPressed: onTapShowCard,
-            backgroundColor: theme.color.surface,
-            foregroundColor: theme.color.primary,
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: MapIconButton(
+                icon: showCard
+                    ? PhosphorIconsFill.caretDown
+                    : PhosphorIconsFill.caretUp,
+                tooltip: showCard ? '접기' : '펼치기',
+                onPressed: onToggle,
+              ),
+            ),
           ),
-          MyLocationButton(onPressed: onTapMyLocation),
+          MapActionButton(
+            icon: PhosphorIconsBold.list,
+            label: '목록',
+            onPressed: onOpenList,
+          ),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: MapIconButton.myLocation(
+                onPressed: onTapMyLocation,
+              ),
+            ),
+          ),
         ],
       ),
     );

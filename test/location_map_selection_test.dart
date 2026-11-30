@@ -153,6 +153,41 @@ Future<void> _showMap(WidgetTester tester, _Nearby nearby) async {
 }
 
 void main() {
+  testWidgets('모바일은 드래그 후에도 카드를 유지하고 접힌 상태에서도 지도 버튼을 표시한다', (
+    tester,
+  ) async {
+    await _showMap(tester, _Nearby());
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    final map = tester.widget<CustomMapView>(
+      find.byType(CustomMapView),
+    );
+    expect(find.byType(LocationCardCarousel), findsOneWidget);
+    map.onMapGestureStarted!();
+    map.onCameraIdle!();
+    await tester.pumpAndSettle();
+    expect(find.byType(LocationCardCarousel), findsOneWidget);
+    final openY = tester.getCenter(find.text('목록')).dy;
+    await tester.tap(find.byTooltip('접기'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 110));
+    final midwayY = tester.getCenter(find.text('목록')).dy;
+    await tester.pumpAndSettle();
+    expect(midwayY, greaterThan(openY));
+    expect(midwayY, lessThan(tester.getCenter(find.text('목록')).dy));
+    expect(find.text('목록').hitTestable(), findsOneWidget);
+    expect(find.byTooltip('내 위치').hitTestable(), findsOneWidget);
+    expect(find.byType(LocationCardCarousel), findsNothing);
+    await tester.tap(find.byTooltip('펼치기'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LocationCardCarousel), findsOneWidget);
+    await tester.tap(find.byTooltip('접기'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LocationCardCarousel), findsNothing);
+    map.onMarkerTap!('camp-2');
+    await tester.pumpAndSettle();
+    expect(find.text('캠핑장 2').hitTestable(), findsOneWidget);
+  });
   testWidgets('마커를 연속으로 선택하면 마지막 행이 보이고 화면 폭 변경 후에도 선택이 유지된다', (
     tester,
   ) async {
