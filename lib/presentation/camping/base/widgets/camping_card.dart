@@ -35,7 +35,6 @@ class CampingCard extends ConsumerWidget {
   final String siteBottomCl5; //흙
   final Widget likeButton;
   final bool isDetail;
-  final bool readMore;
 
   const CampingCard({
     super.key,
@@ -63,14 +62,12 @@ class CampingCard extends ConsumerWidget {
     required this.siteBottomCl5,
     required this.isDetail,
     required this.likeButton,
-    required this.readMore,
   });
 
   factory CampingCard.fromModel({
     required CampingModel model,
     required Widget likeButton,
     bool isDetail = false,
-    bool readMore = false,
   }) {
     return CampingCard(
       id: model.id,
@@ -97,7 +94,6 @@ class CampingCard extends ConsumerWidget {
       siteBottomCl5: model.siteBottomCl5,
       likeButton: likeButton,
       isDetail: isDetail,
-      readMore: readMore,
     );
   }
 
@@ -109,10 +105,10 @@ class CampingCard extends ConsumerWidget {
       imageBox: ImageBox(thumbUrl: thumbUrl, likeButton: likeButton),
       nameBox: NameBox(name: name, theme: theme),
       introBox: IntroBox(
+        key: ValueKey(id),
         lineIntro: lineIntro,
         intro: intro,
         theme: theme,
-        maxLine: readMore ? 100 : 5,
       ),
       featureBox: FeatureBox(
         sbrsCl: sbrsCl,
@@ -166,28 +162,7 @@ class _ResponsiveCampingCard extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: context.layout(
         /// Tablet & Desktop
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 2,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    nameBox,
-                    featureBox,
-                    addressBox,
-                    etcBox,
-                    if (isDetail) introBox,
-                  ],
-                ),
-              ),
-              const SizedBox(width: 16),
-              if (!isDetail) Expanded(child: imageBox),
-            ],
-          ),
-        ),
+        _buildHorizontalLayout(),
 
         /// Mobile
         mobile: Column(
@@ -203,6 +178,29 @@ class _ResponsiveCampingCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildHorizontalLayout() {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          flex: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              nameBox,
+              featureBox,
+              addressBox,
+              etcBox,
+              if (isDetail) introBox,
+            ],
+          ),
+        ),
+        const SizedBox(width: 16),
+        if (!isDetail) Expanded(child: imageBox),
+      ],
     );
   }
 }
