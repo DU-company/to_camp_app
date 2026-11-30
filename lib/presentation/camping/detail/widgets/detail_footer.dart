@@ -39,6 +39,9 @@ class DetailFooter extends ConsumerWidget {
           Expanded(
             child: PrimaryButton(
               text: '예약 사이트',
+              foregroundColor: hasLink
+                  ? theme.color.onPrimary
+                  : theme.color.subtext,
               onPressed: hasLink ? onTapLink : null,
             ),
           ),

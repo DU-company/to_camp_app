@@ -90,17 +90,14 @@ class AppDatabase {
           )
           ''');
       },
-      onUpgrade: (db, oldVersion, newVersion) async {
-        if (oldVersion < 2) {
-          await db.execute('''
-            CREATE TABLE $TABLE_RECENT_KEYWORD (
-              keyword TEXT PRIMARY KEY,
-              createdAt INTEGER NOT NULL
-            )
-            ''');
-        }
-      },
       onOpen: (db) async {
+        // Some fresh v2 installations never ran the original v1 upgrade.
+        await db.execute('''
+          CREATE TABLE IF NOT EXISTS $TABLE_RECENT_KEYWORD (
+            keyword TEXT PRIMARY KEY,
+            createdAt INTEGER NOT NULL
+          )
+          ''');
         await db.execute('PRAGMA foreign_keys = ON'); // 외래키 활성화
       },
     );

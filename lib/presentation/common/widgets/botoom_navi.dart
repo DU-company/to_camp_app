@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:to_camp/core/theme/res/layout.dart';
 import 'package:to_camp/core/theme/service/theme_service.dart';
 
 class BottomNavi extends ConsumerWidget {
+  static const double _height = 72;
+  static const double _margin = 8;
+  static const double occupiedHeight = _height + 2 * _margin;
+
   final int currentIndex;
   final void Function(int) onTap;
 
@@ -17,15 +22,21 @@ class BottomNavi extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(themeServiceProvider);
 
+    // 모바일 지도에서는 바로 위의 카드에 그림자가 번지지 않도록 테두리로 구분한다.
+    final aboveMapCards =
+        currentIndex == 2 && context.layout(false, mobile: true);
     return SafeArea(
       child: Container(
-        margin: const EdgeInsets.all(8),
+        margin: const EdgeInsets.all(_margin),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        height: 72,
+        height: _height,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: theme.color.surface,
-          boxShadow: theme.deco.shadow,
+          border: aboveMapCards
+              ? Border.all(color: theme.color.inactiveContainer)
+              : null,
+          boxShadow: aboveMapCards ? null : theme.deco.shadow,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:to_camp/core/const/data.dart';
 import 'package:to_camp/data/models/camping_detail_model.dart';
 import 'package:to_camp/presentation/common/widgets/custom_icon_button.dart';
@@ -12,13 +11,13 @@ import 'package:to_camp/presentation/image/widgets/base_network_image.dart';
 import 'package:to_camp/presentation/image/screen/image_grid_screen.dart';
 import 'package:to_camp/presentation/camping/wishlist/widgets/like_button.dart';
 import 'package:to_camp/core/utils/deep_link_utils.dart';
-import 'package:flutter_riverpod/legacy.dart';
-
-final imageIndexProvider = StateProvider.autoDispose<int>((ref) => 0);
 
 class DetailAppBar extends ConsumerWidget {
   final CampingDetailModel detailModel;
   const DetailAppBar({super.key, required this.detailModel});
+
+  static double expandedHeight(BuildContext context) =>
+      context.layout(300, tablet: 450, desktop: 350);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,15 +26,17 @@ class DetailAppBar extends ConsumerWidget {
       titleSpacing: 8,
       toolbarHeight: 42,
       title: _Buttons(detailModel: detailModel),
-      expandedHeight: context.layout(300, tablet: 450, desktop: 350),
-      flexibleSpace: _ImagePageView(detailModel: detailModel),
+      expandedHeight: expandedHeight(context),
+      flexibleSpace: FlexibleSpaceBar(
+        background: DetailPhotoPager(detailModel: detailModel),
+      ),
     );
   }
 }
 
 class _Buttons extends ConsumerWidget {
   final CampingDetailModel detailModel;
-  const _Buttons({super.key, required this.detailModel});
+  const _Buttons({required this.detailModel});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,8 +47,10 @@ class _Buttons extends ConsumerWidget {
             context.pop();
           },
           icon: PhosphorIconsBold.caretLeft,
+          foregroundColor: Colors.black,
+          backgroundColor: Colors.white,
         ),
-        Spacer(),
+        const Spacer(),
         LikeButton(
           campingModel: detailModel.campingModel,
           isDetail: true,
@@ -65,77 +68,67 @@ class _Buttons extends ConsumerWidget {
   }
 }
 
-class _ImagePageView extends ConsumerWidget {
+/// 캠핑장 상세 화면과 지도 패널에서 함께 사용하는 사진 뷰어.
+class DetailPhotoPager extends StatefulWidget {
   final CampingDetailModel detailModel;
-  const _ImagePageView({super.key, required this.detailModel});
+  const DetailPhotoPager({super.key, required this.detailModel});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final campingModel = detailModel.campingModel;
-    final hasThumbUrl = campingModel.thumbUrl.isNotEmpty;
-    final imgLength = hasThumbUrl
-        ? detailModel.imgUrls.length + 1
-        : detailModel.imgUrls.length;
-    final hasImages = imgLength != 0;
+  State<DetailPhotoPager> createState() => _DetailPhotoPagerState();
+}
 
-    return FlexibleSpaceBar(
-      background: Stack(
-        children: [
-          /// 썸네일 및 상세 이미지가 없는 경우
-          if (!hasThumbUrl && !hasImages)
-            Image.asset(
-              CAMPING_IMAGE,
-              fit: BoxFit.cover,
-              width: double.infinity,
-            ),
+class _DetailPhotoPagerState extends State<DetailPhotoPager> {
+  int _index = 0;
 
-          /// 썸네일은 있는데, 상세 이미지는 없는 경오 (약간 특이 케이스)
-          if (hasThumbUrl && !hasImages)
-            BaseNetworkImage(imgUrl: campingModel.thumbUrl),
+  @override
+  Widget build(BuildContext context) {
+    final detail = widget.detailModel;
+    final images = [
+      /// 썸네일이 있으면 첫 사진으로 표시한다. 상세 사진이 없으면 썸네일만 보여준다.
+      if (detail.campingModel.thumbUrl.isNotEmpty)
+        detail.campingModel.thumbUrl,
+      ...detail.imgUrls,
+    ];
 
-          /// 상세 이미지가 있는 경우
-          if (hasImages)
-            GestureDetector(
-              onTap: () {
-                context.pushNamed(
-                  ImageGridScreen.routeName,
-                  extra: detailModel.imgUrls,
-                );
-              },
-              child: PageView.builder(
-                onPageChanged: (index) {
-                  ref.read(imageIndexProvider.notifier).state = index;
-                },
-                itemCount: imgLength,
-                itemBuilder: (context, index) {
-                  /// 썸네일이 존재하는 경우,첫 이미지는 썸네일로 보여준다.(UX개선)
-                  if (hasThumbUrl && index == 0) {
-                    return BaseNetworkImage(
-                      imgUrl: campingModel.thumbUrl,
-                    );
-                  }
-                  final imgUrl = hasThumbUrl
-                      ? detailModel.imgUrls[index - 1]
-                      : detailModel.imgUrls[index];
+    /// 썸네일 및 상세 이미지가 없는 경우
+    if (images.isEmpty) {
+      return Image.asset(
+        CAMPING_IMAGE,
+        fit: BoxFit.cover,
+        width: double.infinity,
+      );
+    }
 
-                  return BaseNetworkImage(imgUrl: imgUrl);
-                },
-              ),
-            ),
-          if (hasImages) _IndexBox(length: imgLength),
-        ],
-      ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        GestureDetector(
+          onTap: () => context.pushNamed(
+            ImageGridScreen.routeName,
+            extra: detail.imgUrls,
+          ),
+
+          /// 상세 이미지가 있으면 페이지를 넘겨 볼 수 있다.
+          child: PageView.builder(
+            onPageChanged: (index) => setState(() => _index = index),
+            itemCount: images.length,
+            itemBuilder: (context, index) =>
+                BaseNetworkImage(imgUrl: images[index]),
+          ),
+        ),
+        _IndexBox(index: _index, length: images.length),
+      ],
     );
   }
 }
 
 class _IndexBox extends ConsumerWidget {
+  final int index;
   final int length;
-  const _IndexBox({super.key, required this.length});
+  const _IndexBox({required this.index, required this.length});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final index = ref.watch(imageIndexProvider);
     final theme = ref.watch(themeServiceProvider);
     return Positioned(
       bottom: 16,
@@ -146,7 +139,7 @@ class _IndexBox extends ConsumerWidget {
           vertical: 4,
         ),
         decoration: BoxDecoration(
-          color: theme.color.surface.withOpacity(0.6),
+          color: theme.color.surface.withValues(alpha: 0.6),
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(8),
             bottomLeft: Radius.circular(8),

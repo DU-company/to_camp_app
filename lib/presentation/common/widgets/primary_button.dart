@@ -36,7 +36,9 @@ class PrimaryButton extends ConsumerWidget {
         padding: EdgeInsets.all(padding),
 
         /// Color
-        splashFactory: InkSparkle.splashFactory,
+        splashFactory:
+            OutlinedButtonTheme.of(context).style?.splashFactory ??
+            InkSparkle.splashFactory,
         backgroundColor: backgroundColor ?? theme.color.primary,
         foregroundColor: foregroundColor ?? theme.color.onPrimary,
         disabledBackgroundColor: theme.color.inactiveContainer,

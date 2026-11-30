@@ -24,6 +24,7 @@ class LightTheme implements AppTheme {
 
     /// Hint
     hint: Palette.grey300,
+    searchHint: Palette.grey650,
     hintContainer: Palette.grey200,
     onHintContainer: Palette.grey500,
 
@@ -42,7 +43,10 @@ class LightTheme implements AppTheme {
   );
 
   @override
-  late AppTypo typo = AppTypo(typo: NotoSans(), fontColor: color.text);
+  late AppTypo typo = AppTypo(
+    typo: NotoSans(),
+    fontColor: color.text,
+  );
 
   @override
   AppDeco deco = AppDeco(

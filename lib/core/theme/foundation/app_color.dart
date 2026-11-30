@@ -15,6 +15,7 @@ class AppColor {
 
   /// Hint
   final Color hint;
+  final Color searchHint;
   final Color hintContainer;
   final Color onHintContainer;
 
@@ -39,6 +40,7 @@ class AppColor {
     required this.toastContainer,
     required this.onToastContainer,
     required this.hint,
+    required this.searchHint,
     required this.hintContainer,
     required this.onHintContainer,
     required this.inactive,

@@ -25,6 +25,7 @@ class DarkTheme implements AppTheme {
 
     /// Hint
     hint: Palette.grey600,
+    searchHint: Palette.grey350,
     hintContainer: Palette.grey770,
     onHintContainer: Palette.grey350,
 
@@ -43,7 +44,10 @@ class DarkTheme implements AppTheme {
   );
 
   @override
-  late AppTypo typo = AppTypo(typo: NotoSans(), fontColor: color.text);
+  late AppTypo typo = AppTypo(
+    typo: NotoSans(),
+    fontColor: color.text,
+  );
 
   @override
   AppDeco deco = AppDeco(

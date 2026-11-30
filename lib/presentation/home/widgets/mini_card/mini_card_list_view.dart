@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -32,19 +34,28 @@ class MiniCardListView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(themeServiceProvider);
 
-    return SizedBox(
-      height: 350,
-      child: Column(
-        children: [
-          _Labels(
-            label1: label1,
-            label2: label2,
-            onReadMore: onReadMore,
-            theme: theme,
-          ),
-          Expanded(child: body(ref)),
-        ],
-      ),
+    final nameStyle = context.layout(
+      theme.typo.headline3,
+      mobile: theme.typo.headline5,
+    );
+    final nameSize = nameStyle.fontSize!;
+    final scaledSize = MediaQuery.textScalerOf(
+      context,
+    ).scale(nameSize);
+    final extraLineHeight =
+        math.max(0.0, scaledSize - nameSize) * nameStyle.height!;
+
+    return Column(
+      children: [
+        _Labels(
+          label1: label1,
+          label2: label2,
+          onReadMore: onReadMore,
+          theme: theme,
+        ),
+        // 큰 글자에서는 캠핑장 이름과 지역에 각각 두 줄 공간을 확보한다.
+        SizedBox(height: 294 + 4 * extraLineHeight, child: body(ref)),
+      ],
     );
   }
 
@@ -90,7 +101,6 @@ class _Labels extends StatelessWidget {
   final VoidCallback onReadMore;
   final AppTheme theme;
   const _Labels({
-    super.key,
     required this.label1,
     required this.label2,
     required this.onReadMore,
@@ -101,10 +111,12 @@ class _Labels extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        vertical: 16.0,
-        horizontal: 8,
+        vertical: 4,
+        horizontal: 12,
       ),
-      child: Row(
+      child: OverflowBar(
+        alignment: MainAxisAlignment.spaceBetween,
+        spacing: 8,
         children: [
           Text(
             label1,
@@ -113,23 +125,33 @@ class _Labels extends StatelessWidget {
               mobile: theme.typo.headline6,
             ),
           ),
-          Spacer(),
-          GestureDetector(
-            onTap: onReadMore,
-            child: Row(
-              children: [
-                Text(
-                  label2,
-                  style: context.layout(
-                    theme.typo.subtitle1,
-                    mobile: theme.typo.subtitle2,
-                  ),
+          Semantics(
+            button: true,
+            child: InkWell(
+              onTap: onReadMore,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: kMinInteractiveDimension,
                 ),
-                Icon(
-                  PhosphorIconsBold.caretRight,
-                  color: theme.color.primary,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        label2,
+                        style: context.layout(
+                          theme.typo.subtitle1,
+                          mobile: theme.typo.subtitle2,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      PhosphorIconsBold.caretRight,
+                      color: theme.color.primary,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ],
