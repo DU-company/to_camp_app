@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:to_camp/presentation/common/widgets/primary_button.dart';
 import 'package:to_camp/core/theme/service/theme_service.dart';
-import 'package:to_camp/presentation/camping/location/view_model/location_camping_view_model.dart';
 
+/// 현재 지도 중심을 기준으로 주변 캠핑장을 다시 찾는 버튼.
 class LocationRefreshButton extends ConsumerWidget {
   final VoidCallback onRefresh;
   const LocationRefreshButton({super.key, required this.onRefresh});
@@ -16,14 +15,28 @@ class LocationRefreshButton extends ConsumerWidget {
     return SafeArea(
       child: Align(
         alignment: Alignment.topCenter,
-        child: PrimaryButton(
-          padding: 8,
-          radius: 12,
+        child: TextButton.icon(
           onPressed: onRefresh,
-          text: '이 지역 재탐색',
-          icon: PhosphorIconsBold.arrowClockwise,
-          foregroundColor: theme.color.primary,
-          backgroundColor: theme.color.surface,
+          icon: Icon(
+            PhosphorIconsBold.arrowClockwise,
+            size: 16,
+            color: theme.color.primary,
+          ),
+          label: const Text('이 지역 재탐색'),
+          style: TextButton.styleFrom(
+            minimumSize: const Size(0, 36),
+            tapTargetSize: MaterialTapTargetSize.padded,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            backgroundColor: theme.color.surface,
+            foregroundColor: theme.color.text,
+            textStyle: theme.typo.body1.copyWith(
+              fontWeight: theme.typo.semiBold,
+            ),
+            side: BorderSide(color: theme.color.inactiveContainer),
+            shape: const StadiumBorder(),
+            elevation: 1,
+            shadowColor: Colors.black26,
+          ),
         ),
       ),
     );

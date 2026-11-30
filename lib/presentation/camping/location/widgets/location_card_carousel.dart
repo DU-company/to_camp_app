@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:to_camp/core/theme/service/theme_service.dart';
 import 'package:to_camp/data/models/camping_model.dart';
 import 'package:to_camp/presentation/camping/location/widgets/location_camping_card.dart';
 
-class LocationCardCarousel extends StatefulWidget {
+/// 지도에서 선택한 마커와 현재 페이지가 연동되는 모바일 캠핑장 카드 목록.
+class LocationCardCarousel extends ConsumerStatefulWidget {
   const LocationCardCarousel({
     super.key,
     required this.models,
@@ -17,11 +20,12 @@ class LocationCardCarousel extends StatefulWidget {
   final ValueChanged<CampingModel> onOpen;
 
   @override
-  State<LocationCardCarousel> createState() =>
+  ConsumerState<LocationCardCarousel> createState() =>
       _LocationCardCarouselState();
 }
 
-class _LocationCardCarouselState extends State<LocationCardCarousel> {
+class _LocationCardCarouselState
+    extends ConsumerState<LocationCardCarousel> {
   late final _pages = PageController(
     initialPage: widget.selectedIndex,
     viewportFraction: 0.88,
@@ -47,26 +51,36 @@ class _LocationCardCarouselState extends State<LocationCardCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
-      controller: _pages,
-      itemCount: widget.models.length,
-      onPageChanged: (index) {
-        if (index != widget.selectedIndex &&
-            index < widget.models.length) {
-          widget.onSelect(widget.models[index]);
-        }
-      },
-      itemBuilder: (context, index) {
-        final model = widget.models[index];
-        return Padding(
-          key: ValueKey(model.id),
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: GestureDetector(
-            onTap: () => widget.onOpen(model),
-            child: LocationCampingCard(model: model),
-          ),
-        );
-      },
+    final theme = ref.watch(themeServiceProvider);
+    return SizedBox(
+      height: LocationCampingCard.carouselHeight(context, theme.typo),
+      child: PageView.builder(
+        controller: _pages,
+        itemCount: widget.models.length,
+        onPageChanged: (index) {
+          if (index != widget.selectedIndex &&
+              index < widget.models.length) {
+            widget.onSelect(widget.models[index]);
+          }
+        },
+        itemBuilder: (context, index) {
+          final model = widget.models[index];
+          return Padding(
+            key: ValueKey(model.id),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: GestureDetector(
+              onTap: () => widget.onOpen(model),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: theme.color.surface,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: LocationCampingCard(model: model),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

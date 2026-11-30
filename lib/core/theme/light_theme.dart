@@ -35,7 +35,6 @@ class LightTheme implements AppTheme {
 
     /// Accent
     primary: Palette.green,
-    primaryText: Palette.darkGreen,
     onPrimary: Palette.white,
     secondary: Palette.red,
     onSecondary: Palette.white,

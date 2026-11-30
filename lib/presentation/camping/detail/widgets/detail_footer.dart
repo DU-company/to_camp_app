@@ -5,7 +5,6 @@ import 'package:to_camp/data/models/camping_detail_model.dart';
 import 'package:to_camp/data/models/camping_model.dart';
 import 'package:to_camp/presentation/common/widgets/bottom_sheet/base_bottom_sheet.dart';
 import 'package:to_camp/presentation/common/widgets/primary_button.dart';
-import 'package:to_camp/core/theme/res/palette.dart';
 import 'package:to_camp/core/theme/service/theme_service.dart';
 import 'package:to_camp/presentation/camping/wishlist/wishlist_view_model.dart';
 import 'package:to_camp/presentation/camping/wishlist/utils/wishlist_utils.dart';
@@ -41,8 +40,8 @@ class DetailFooter extends ConsumerWidget {
             child: PrimaryButton(
               text: '예약 사이트',
               foregroundColor: hasLink
-                  ? Palette.grey900
-                  : theme.color.text,
+                  ? theme.color.onPrimary
+                  : theme.color.subtext,
               onPressed: hasLink ? onTapLink : null,
             ),
           ),

@@ -26,7 +26,6 @@ class AppColor {
 
   /// Accent
   final Color primary;
-  final Color primaryText;
   final Color onPrimary;
   final Color secondary;
   final Color onSecondary;
@@ -48,7 +47,6 @@ class AppColor {
     required this.inactiveContainer,
     required this.onInactiveContainer,
     required this.primary,
-    required this.primaryText,
     required this.onPrimary,
     required this.secondary,
     required this.onSecondary,

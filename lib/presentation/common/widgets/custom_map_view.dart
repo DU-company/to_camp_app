@@ -14,6 +14,7 @@ class CustomMapView extends ConsumerStatefulWidget {
     this.infoText,
     this.onMarkerTap,
     this.logoTopInset = 0,
+    this.logoAlign = NLogoAlign.leftTop,
     this.forceGesture = false,
     this.onMapCreated,
     this.onMapGestureStarted,
@@ -27,6 +28,7 @@ class CustomMapView extends ConsumerStatefulWidget {
   final String? infoText;
   final ValueChanged<String>? onMarkerTap;
   final double logoTopInset;
+  final NLogoAlign logoAlign;
   final bool forceGesture;
   final ValueChanged<NaverMapController>? onMapCreated;
   final VoidCallback? onMapGestureStarted;
@@ -161,9 +163,10 @@ class _CustomMapViewState extends ConsumerState<CustomMapView> {
         mapType: isDark ? NMapType.navi : NMapType.basic,
         nightModeEnable: isDark,
         rotationGesturesEnable: false,
-        logoAlign: NLogoAlign.leftTop,
+        logoAlign: widget.logoAlign,
         logoMargin: EdgeInsets.only(
           left: 12,
+          right: 12,
           top: 12 + widget.logoTopInset,
         ),
       ),

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 abstract class Palette {
   /// Chromatic color (유채색)
   static Color green = const Color(0xFF72CC63);
-  static const Color darkGreen = Color(0xFF34732C);
   static Color red = const Color(0xFFFB432F);
   static Color yellow = const Color(0xFFFFA000);
 

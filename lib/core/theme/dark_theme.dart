@@ -36,7 +36,6 @@ class DarkTheme implements AppTheme {
 
     /// Accent
     primary: Palette.green,
-    primaryText: Palette.green,
     onPrimary: Palette.white,
     secondary: Palette.red,
     onSecondary: Palette.white,

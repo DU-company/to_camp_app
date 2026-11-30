@@ -15,7 +15,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 class DetailMap extends ConsumerWidget {
   final CampingModel model;
-  const DetailMap({super.key, required this.model});
+  final bool showMap;
+  const DetailMap({
+    super.key,
+    required this.model,
+    this.showMap = true,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,8 +34,10 @@ class DetailMap extends ConsumerWidget {
           context.layout(const CustomDivider(), desktop: SizedBox()),
           _Address(address: model.address),
           const SizedBox(height: 8),
-          _Map(model: model),
-          const SizedBox(height: 8),
+          if (showMap) ...[
+            _Map(model: model),
+            const SizedBox(height: 8),
+          ],
           _Tel(model: model),
           const SizedBox(height: 8),
         ],

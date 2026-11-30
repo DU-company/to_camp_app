@@ -1,16 +1,37 @@
+import 'package:flutter_naver_map/flutter_naver_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:to_camp/core/models/pagination_params.dart';
+import 'package:to_camp/core/models/pagination_state.dart';
 import 'package:to_camp/data/models/camping_model.dart';
 import 'package:to_camp/data/repositories/camping_repository.dart';
-import 'package:to_camp/presentation/camping/location/screen/location_camping_screen.dart';
+import 'package:to_camp/presentation/camping/location/utils/location_utils.dart';
 import 'package:to_camp/presentation/camping/location/view_model/location_state.dart';
 import 'package:to_camp/presentation/camping/location/view_model/location_view_model.dart';
-import 'package:to_camp/presentation/camping/location/utils/location_utils.dart';
-import 'package:to_camp/core/models/pagination_state.dart';
+import 'package:to_camp/presentation/camping/wishlist/utils/wishlist_utils.dart';
+import 'package:to_camp/presentation/camping/wishlist/wishlist_view_model.dart';
 
 final locationCampingViewModelProvider = NotifierProvider(
   () => LocationCampingViewModel(),
 );
+
+final cameraPositionProvider = StateProvider<NCameraPosition?>(
+  (ref) => null,
+);
+
+final mapCampingsProvider = Provider((ref) {
+  final nearby = ref.watch(locationCampingViewModelProvider);
+  final wishlist = ref.watch(wishlistViewModelProvider);
+  final byId = <String, CampingModel>{};
+  for (final model in [
+    if (nearby is PaginationSuccess<CampingModel>) ...nearby.items,
+    if (nearby is! PaginationLoading)
+      ...WishlistUtils.extractCampingList(wishlist),
+  ]) {
+    byId.putIfAbsent(model.id, () => model);
+  }
+  return byId;
+});
 
 class LocationCampingViewModel extends Notifier<PaginationState> {
   CampingRepository get repository =>

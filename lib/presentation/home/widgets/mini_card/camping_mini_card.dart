@@ -35,6 +35,7 @@ class CampingMiniCard extends ConsumerWidget {
   }
 }
 
+/// 홈 캠핑장 카드와 로딩 카드가 공유하는 사진·이름·주소 배치.
 class MiniCardLayout extends StatelessWidget {
   static const photoAspectRatio = 1.3;
   static const photoRadius = 8.0;

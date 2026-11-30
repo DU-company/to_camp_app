@@ -4,6 +4,10 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:to_camp/core/theme/service/theme_service.dart';
 
 class BottomNavi extends ConsumerWidget {
+  static const double _height = 72;
+  static const double _margin = 8;
+  static const double occupiedHeight = _height + 2 * _margin;
+
   final int currentIndex;
   final void Function(int) onTap;
 
@@ -19,9 +23,9 @@ class BottomNavi extends ConsumerWidget {
 
     return SafeArea(
       child: Container(
-        margin: const EdgeInsets.all(8),
+        margin: const EdgeInsets.all(_margin),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        height: 72,
+        height: _height,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: theme.color.surface,
@@ -117,9 +121,7 @@ class _BottomNaviItem extends ConsumerWidget {
                   child: Text(
                     label,
                     style: theme.typo.body3.copyWith(
-                      color: isSelected
-                          ? theme.color.primaryText
-                          : color,
+                      color: color,
                       fontWeight: isSelected
                           ? theme.typo.semiBold
                           : null,

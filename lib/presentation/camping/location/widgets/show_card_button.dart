@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:to_camp/presentation/common/widgets/custom_icon_button.dart';
+import 'package:to_camp/presentation/camping/location/widgets/my_location_button.dart';
 import 'package:to_camp/presentation/common/widgets/primary_button.dart';
 import 'package:to_camp/core/theme/service/theme_service.dart';
 
@@ -41,12 +41,7 @@ class ShowCardButton extends ConsumerWidget {
             backgroundColor: theme.color.surface,
             foregroundColor: theme.color.primary,
           ),
-          CustomIconButton(
-            size: 32,
-            foregroundColor: theme.color.primary,
-            icon: PhosphorIcons.crosshair(),
-            onTap: onTapMyLocation,
-          ),
+          MyLocationButton(onPressed: onTapMyLocation),
         ],
       ),
     );
