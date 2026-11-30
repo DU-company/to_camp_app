@@ -5,7 +5,7 @@ import 'package:to_camp/presentation/common/widgets/loading_widget.dart';
 import 'package:to_camp/core/theme/res/layout.dart';
 import 'package:to_camp/core/theme/service/theme_service.dart';
 import 'package:to_camp/presentation/camping/search/search/view/widgets/camping_recommend_card.dart';
-import 'package:to_camp/presentation/camping/search/search/view/widgets/search_app_bar.dart';
+import 'package:to_camp/presentation/camping/search/search_result/search_result_view_model.dart';
 
 class CampingRecommendView extends ConsumerWidget {
   const CampingRecommendView({super.key});
@@ -60,8 +60,13 @@ class CampingRecommendView extends ConsumerWidget {
               ...List.generate(recommendState.length, (index) {
                 final recommendModel = recommendState[index];
                 return InkWell(
-                  onTap: () {},
-
+                  onTap: () => ref
+                      .read(
+                        searchResultViewModelProvider(
+                          recommendModel.region,
+                        ).notifier,
+                      )
+                      .onKeywordTap(context),
                   child: CampingRecommendCard(
                     model: recommendModel,
                     index: index,
